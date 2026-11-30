@@ -8,6 +8,8 @@ type BlogCardProps = {
   href?: string; // dile pura card clickable hobe
 };
 
+
+
 const BlogCard = ({ blog, href }: BlogCardProps) => {
   const image = blog.images?.[0];
 
@@ -34,7 +36,7 @@ const BlogCard = ({ blog, href }: BlogCardProps) => {
           dangerouslySetInnerHTML={{ __html: blog?.content }}
           className="line-clamp-3"
         />
-        <small>{formatDate(blog.createdAt)}</small>
+        <small>{formatDate(blog?.date)}</small>
       </div>
     </div>
   );

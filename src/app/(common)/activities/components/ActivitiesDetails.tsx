@@ -77,12 +77,15 @@ const ActivityDetails = ({ data }: ActivityDetailsProps) => {
       {/* ডান পাশ: সাইডবার কার্ড */}
       <aside className="space-y-5 self-start">
         <InfoListCard
-          title="প্রকল্পের লক্ষ্য-উদ্দেশ্য"
+          title={data?.aimTitle || "প্রকল্পের লক্ষ্য-উদ্দেশ্য"}
           items={toList(data?.projectAim)}
         />
-        <InfoListCard title="কোর্সের বিবরণ" items={toList(data?.benificiary)} />
         <InfoListCard
-          title="ব্যয়ের খাত"
+          title={data?.benificiaryTitle || "কোর্সের বিবরণ"}
+          items={toList(data?.benificiary)}
+        />
+        <InfoListCard
+          title={data?.expenseTitle || "ব্যয়ের খাত"}
           items={toList(data?.expense_details)}
         />
       </aside>

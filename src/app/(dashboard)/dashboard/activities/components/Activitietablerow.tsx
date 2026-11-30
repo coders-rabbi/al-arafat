@@ -9,7 +9,11 @@ import RowActions from "./Rowactions";
 import { TActivitie } from "@/types/Activities";
 import { deleteActivitie } from "@/service/Activities"; // tomar post delete service-er path/name onujayi change koro
 
-export default function Activitietablerow({ activitie }: { activitie: TActivitie }) {
+export default function Activitietablerow({
+  activitie,
+}: {
+  activitie: TActivitie;
+}) {
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
   const hasVideo = activitie.videoUrl !== "";
@@ -63,7 +67,7 @@ export default function Activitietablerow({ activitie }: { activitie: TActivitie
       </td>
       <td className="px-3 py-3.5 align-middle">{activitie.duration}</td>
       <td className="whitespace-nowrap px-3 py-3.5 align-middle text-gray-500">
-        {formatDate(activitie.createdAt)}
+        {formatDate(activitie?.date)}
       </td>
       <td className="px-3 py-3.5 align-middle">
         <RowActions

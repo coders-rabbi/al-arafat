@@ -48,7 +48,7 @@ const HorizontalCard = ({ item, href }: HorizontalCardProps) => {
           className="line-clamp-3"
         />
         <small className="mt-4 text-sm text-gray-500">
-          {formatBanglaDate(item.createdAt)}
+          {formatBanglaDate(item?.date)}
         </small>
       </div>
     </article>

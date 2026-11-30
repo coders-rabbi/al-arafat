@@ -47,10 +47,14 @@ export default function CreateActiviteForm() {
       images: [emptyImage],
       videoUrl: "",
       projectAim: "",
+      aimTitle: "",
       benificiary: "",
+      benificiaryTitle: "",
       expense_details: "",
+      expenseTitle: "",
       projectLocation: "",
       duration: "",
+      date: "",
     },
   });
 
@@ -96,6 +100,7 @@ export default function CreateActiviteForm() {
           placeholder="e.g. Pani Shuddhokoron Plant Sthapon"
           {...register("title")}
         />
+        <FormInput label="Date" type="date" {...register("date")} />
         <Controller
           name="content"
           control={control}
@@ -113,6 +118,13 @@ export default function CreateActiviteForm() {
       {/* Project details */}
       <section className={`${sectionClass} space-y-4`}>
         <h2 className="font-semibold">Project Details</h2>
+
+        {/* Project Aim */}
+        <FormInput
+          label="Aim Title"
+          placeholder="e.g. Our Aim"
+          {...register("aimTitle")}
+        />
         <Controller
           name="projectAim"
           control={control}
@@ -124,6 +136,13 @@ export default function CreateActiviteForm() {
               onChange={field.onChange}
             />
           )}
+        />
+
+        {/* Beneficiary */}
+        <FormInput
+          label="Beneficiary Title"
+          placeholder="e.g. Who Will Benefit"
+          {...register("benificiaryTitle")}
         />
         <Controller
           name="benificiary"
@@ -137,6 +156,7 @@ export default function CreateActiviteForm() {
             />
           )}
         />
+
         <div className="grid gap-4 sm:grid-cols-2">
           <FormInput
             label="Project Location"
@@ -149,6 +169,13 @@ export default function CreateActiviteForm() {
             {...register("duration")}
           />
         </div>
+
+        {/* Expense */}
+        <FormInput
+          label="Expense Title"
+          placeholder="e.g. Expense Breakdown"
+          {...register("expenseTitle")}
+        />
         <Controller
           name="expense_details"
           control={control}

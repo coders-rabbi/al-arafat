@@ -26,7 +26,7 @@ const page = async ({ params }: { params: Promise<{ id: string }> }) => {
       <BlogPageCover
         image={blog?.images?.[0]}
         title={blog?.title}
-        date={blog?.createdAt}
+        date={blog?.date}
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 xl:gap-8 max-w-6xl mx-auto">

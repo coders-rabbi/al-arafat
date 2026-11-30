@@ -45,6 +45,7 @@ export default function CreateBlogForm() {
   } = useForm<CreateBlogFormValues>({
     defaultValues: {
       title: "",
+      date: "",
       content: "",
       images: [emptyImage],
     },
@@ -88,6 +89,7 @@ export default function CreateBlogForm() {
           placeholder="e.g. Career Summit 2026"
           {...register("title")}
         />
+        <FormInput label="Date" type="date" {...register("date")} />
         <Controller
           name="content"
           control={control}

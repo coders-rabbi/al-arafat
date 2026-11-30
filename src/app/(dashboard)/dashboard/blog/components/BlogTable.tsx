@@ -109,7 +109,7 @@ export default function BlogTable({ blogs }: BlogTableProps) {
                   {blog.title}
                 </TableCell>
 
-                <TableCell>{formatDate(blog.createdAt)}</TableCell>
+                <TableCell>{formatDate(blog?.date)}</TableCell>
 
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
