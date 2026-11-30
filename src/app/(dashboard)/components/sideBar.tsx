@@ -13,6 +13,7 @@ const links = [
   { href: "/dashboard/donations", label: "Donations", icon: "💝" },
   { href: "/dashboard/blog", label: "Add Blog", icon: "➕" },
   { href: "/dashboard/activities", label: "Activities", icon: "🎯" },
+  { href: "/dashboard/event-button", label: "Event Buttons", icon: "🔘" },
   { href: "/dashboard/media", label: "Media", icon: "🖼️" },
   // { href: "/dashboard/users", label: "Users", icon: "👥" },
   { href: "/dashboard/settings", label: "Settings", icon: "⚙️" },

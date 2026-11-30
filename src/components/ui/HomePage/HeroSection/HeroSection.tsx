@@ -1,9 +1,26 @@
-import { Box, Button, Link, Stack, Typography } from "@mui/material";
+import { Box, Button, Link, Typography } from "@mui/material";
 import Image from "next/image";
 import Hero from "@/assets/images/hero-bg.jpeg";
-import zIndex from "@mui/material/styles/zIndex";
+import { getAllButtons } from "@/service/eventButon";
+import { TButton } from "@/types/eventButton";
 
-const HeroSection = () => {
+export const dynamic = "force-dynamic";
+
+const getActiveButton = async (): Promise<TButton | null> => {
+  try {
+    const res = await getAllButtons();
+    const data = res?.data;
+    const list: TButton[] = Array.isArray(data) ? data : data ? [data] : [];
+    return list.find((btn) => btn.buttonStatus === "active") ?? null;
+  } catch (error) {
+    console.error("Event button fetch failed:", error);
+    return null;
+  }
+};
+
+const HeroSection = async () => {
+  const activeButton = await getActiveButton();
+
   return (
     <Box>
       <Box position="relative">
@@ -74,19 +91,39 @@ const HeroSection = () => {
             </Typography>
             <Box mt={3} ml="8%">
               <Button href="/blogs">Read More</Button>
-              <Button
-                variant="outlined"
-                component={Link}
-                href="/activities"
-                sx={{
-                  marginLeft: "20px",
-                  color: "white",
-                  borderColor: "white",
-                  fontWeight: "bold",
-                }}
-              >
-                Activities
-              </Button>
+
+              {activeButton ? (
+                <Button
+                  variant="contained"
+                  component={Link}
+                  href={activeButton.buttonLink}
+                  sx={{
+                    marginLeft: "20px",
+                    bgcolor: "#EEB84C",
+                    color: "#000",
+                    fontWeight: "bold",
+                    "&:hover": {
+                      bgcolor: "#d9a53f",
+                    },
+                  }}
+                >
+                  {activeButton.buttonName}
+                </Button>
+              ) : (
+                <Button
+                  variant="outlined"
+                  component={Link}
+                  href="/activities"
+                  sx={{
+                    marginLeft: "20px",
+                    color: "white",
+                    borderColor: "white",
+                    fontWeight: "bold",
+                  }}
+                >
+                  Activities
+                </Button>
+              )}
             </Box>
           </Box>
         </Box>
