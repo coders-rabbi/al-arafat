@@ -20,8 +20,8 @@ export default function RowActions({
   return (
     <div className="flex items-center justify-end gap-1.5">
       <Link
-        href={`/dashboard/blogs/edit/${activitieId}`}
-        aria-label="Edit blog"
+        href={`/dashboard/activities/edit/${activitieId}`}
+        aria-label="Edit activities"
         className={`${base} border border-gray-300 bg-white text-gray-700 hover:bg-gray-100`}
       >
         <FaPencil className="h-4 w-4" />
